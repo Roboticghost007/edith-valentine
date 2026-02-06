@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edith 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+  overflow: hidden;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 90%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.96);
+  border-radius: 24px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1 { font-size: 1.9rem; }
+p { line-height: 1.6; }
+
+#countdown {
+  margin: 15px 0;
+  font-weight: 600;
+  color: #e63946;
+}
+
+.buttons {
+  position: relative;
+  height: 130px;
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#yesBtn {
+  background: #e63946;
+  color: white;
+}
+
+#noBtn {
+  position: absolute;
+  background: #555;
+  color: white;
+}
+
+#error {
+  display: none;
+  margin-top: 15px;
+  color: #d62828;
+  font-weight: 600;
+}
+
+/* Celebration */
+#celebration {
+  display: none;
+}
+
+#typedText {
+  min-height: 90px;
+}
+
+.qr {
+  margin-top: 20px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: 1s ease;
+}
+
+.qr.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.qr img {
+  width: 170px;
+  border-radius: 14px;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  background: red;
+  transform: rotate(45deg);
+  animation: floatUp 2.8s ease-out forwards;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before { top: -8px; left: 0; }
+.heart::after { left: -8px; top: 0; }
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) rotate(45deg); }
+  100% { opacity: 0; transform: translateY(-260px) rotate(45deg); }
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 14px;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  from { transform: translateY(-10px); }
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" src="https://youtu.be/OhCjvirZcZQ?list=RDOhCjvirZcZQ"></audio>
+
+<div class="container">
+
+  <div class="card" id="mainCard">
+    <h1>Edith 💘</h1>
+    <p>Will you be my Valentine?</p>
+    <div id="countdown"></div>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 💖</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+
+    <div id="error">⚠️ System Error: No is not an option</div>
+  </div>
+
+  <div class="card" id="celebration">
+    <h1>You said YES 🥹💘</h1>
+    <p id="typedText"></p>
+
+    <div class="qr" id="qrBox">
+      <p>Scan this for your song 🎶</p>
+      <img src="https://youtu.be/K63479b1ZNo?list=RDK63479b1ZNo" alt="QR Code">
+    </div>
+
+    <h2 style="margin-top:20px;">You're stuck with me now. 😌</h2>
+  </div>
+
+</div>
+
+<script>
+/* Countdown */
+function updateCountdown() {
+  const v = new Date(new Date().getFullYear(), 1, 14);
+  const n = new Date();
+  const d = v - n;
+
+  if (d <= 0) {
+    countdown.innerText = "It's Valentine’s Day 💘";
+    return;
+  }
+
+  countdown.innerText =
+    Math.floor(d/86400000)+"d "+
+    Math.floor(d/3600000)%24+"h "+
+    Math.floor(d/60000)%60+"m";
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* NO button madness */
+let hovers = 0, shrinks = 0;
+noBtn.addEventListener("mouseenter", () => {
+  error.style.display = "block";
+
+  if (hovers < 8) {
+    hovers++;
+    noBtn.style.left = Math.random()*70+"%";
+    noBtn.style.top = Math.random()*70+"%";
+    noBtn.innerText = ["Try again 😏","Nope","Be serious","LOL","Why though?","Nice try","Hmm?","Still no"][hovers%8];
+  } else if (shrinks < 3) {
+    shrinks++;
+    noBtn.style.transform = `scale(${1 - shrinks*0.3})`;
+    noBtn.style.left = Math.random()*70+"%";
+    noBtn.style.top = Math.random()*70+"%";
+  } else {
+    noBtn.style.display = "none";
+  }
+});
+
+/* YES */
+yesBtn.onclick = () => {
+  mainCard.style.display = "none";
+  celebration.style.display = "block";
+  song.play();
+  typeText();
+  launchHearts();
+  launchConfetti();
+};
+
+/* Typing text */
+const message = "Edith, this isn’t just about Valentine’s Day. It’s about choosing you, today and every random day after. Thank you for saying yes.";
+let i = 0;
+function typeText() {
+  if (i < message.length) {
+    typedText.innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, 40);
+  } else {
+    setTimeout(()=>qrBox.classList.add("show"),500);
+  }
+}
+
+/* Hearts */
+function launchHearts() {
+  for (let i=0;i<45;i++) setTimeout(createHeart,i*70);
+}
+function createHeart() {
+  const h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.style.bottom="0";
+  h.style.background=["#e63946","#ff6b6b","#ff8fab"][Math.floor(Math.random()*3)];
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),2800);
+}
+
+/* Confetti */
+function launchConfetti() {
+  for (let i=0;i<60;i++) {
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#e63946","#ffd166","#06d6a0","#118ab2"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+</body>
+</html>
